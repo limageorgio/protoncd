@@ -2,6 +2,7 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
+  <meta name="robots" content="noindex, nofollow, noarchive">
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Relatório Geral de Ocorrências — Legacy — INS-2026-047</title>
   <style>
@@ -832,8 +833,133 @@
   setInterval(_updateChartPlayheads,200);
 })();
 </script>
+<style id="proton-access-style">
+    body.proton-content-hidden > *:not(#proton-access-gate):not(#proton-brand-footer) { display: none !important; }
+    body { padding-bottom: 34px; }
+    #proton-brand-footer {
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 2147483001;
+      display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: center; justify-content: center;
+      padding: 7px 12px; background: rgba(6, 10, 22, 0.94);
+      color: #c7d2fe; border-top: 1px solid rgba(96, 165, 250, 0.28);
+      font: 600 11px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      letter-spacing: 0.2px; text-align: center; pointer-events: none;
+    }
+    #proton-brand-footer .pbf-client { color: #93c5fd; }
+    #proton-brand-footer .pbf-cnpj { color: #a5b4fc; white-space: nowrap; }
+    #proton-access-gate {
+      position: fixed; inset: 0; z-index: 2147483000; display: flex;
+      align-items: center; justify-content: center; overflow: auto;
+      padding: 28px 16px 64px;
+      background:
+        radial-gradient(circle at 18% 12%, rgba(59, 130, 246, 0.22), transparent 45%),
+        radial-gradient(circle at 85% 4%, rgba(34, 211, 238, 0.16), transparent 42%),
+        #070b16;
+    }
+    #proton-access-gate .pg-card {
+      width: 100%; max-width: 660px; box-sizing: border-box;
+      background: rgba(15, 23, 42, 0.97); border: 1px solid rgba(96, 165, 250, 0.22);
+      border-radius: 16px; padding: 30px 28px;
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.55);
+      color: #e8eefc; text-align: left;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    }
+    #proton-access-gate .pg-seal {
+      display: inline-block; margin-bottom: 14px; padding: 5px 10px; border-radius: 999px;
+      background: rgba(59, 130, 246, 0.14); border: 1px solid rgba(96, 165, 250, 0.35);
+      color: #93c5fd; font-size: 10.5px; font-weight: 800; letter-spacing: 1.1px;
+    }
+    #proton-access-gate h1 {
+      margin: 0 0 14px; font-size: 21px; line-height: 1.3; font-weight: 800; color: #f8fafc;
+    }
+    #proton-access-gate p { margin: 0 0 12px; font-size: 13.5px; line-height: 1.6; color: #cbd5e1; }
+    #proton-access-gate .pg-patent { color: #e2e8f0; font-weight: 700; }
+    #proton-access-gate label {
+      display: block; margin: 20px 0 7px; font-size: 12px; font-weight: 700;
+      color: #cbd5e1; letter-spacing: 0.3px;
+    }
+    #proton-access-gate .pg-row { display: flex; flex-wrap: wrap; gap: 10px; }
+    #proton-access-gate input {
+      flex: 1 1 220px; min-width: 0; padding: 12px 14px; border-radius: 10px;
+      border: 1px solid rgba(148, 163, 184, 0.4); background: #0b1224; color: #f1f5f9;
+      font-size: 15px; letter-spacing: 0.6px; outline: none;
+    }
+    #proton-access-gate input:focus { border-color: #60a5fa; box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.22); }
+    #proton-access-gate button {
+      flex: 0 0 auto; padding: 12px 24px; border: 0; border-radius: 10px; cursor: pointer;
+      background: linear-gradient(135deg, #3b82f6 0%, #1e40af 100%); color: #fff;
+      font-size: 14px; font-weight: 700; letter-spacing: 0.3px;
+    }
+    #proton-access-gate button:hover { filter: brightness(1.08); }
+    #proton-access-gate button:disabled { opacity: 0.65; cursor: progress; }
+    #proton-access-gate .pg-msg { margin: 12px 0 0; min-height: 18px; font-size: 12.5px; color: #fca5a5; font-weight: 600; }
+    @media (max-width: 520px) {
+      #proton-access-gate { padding: 16px 12px 60px; }
+      #proton-access-gate .pg-card { padding: 22px 18px; border-radius: 14px; }
+      #proton-access-gate h1 { font-size: 18px; }
+      #proton-access-gate p { font-size: 12.5px; }
+      #proton-brand-footer { font-size: 10px; padding: 6px 8px; }
+    }
+  </style>
 </head>
 <body>
+<script id="proton-access-boot">
+  (function () {
+    document.documentElement.classList.add('proton-locked');
+    window.__protonUnlocked = false;
+    try {
+      var mediaProto = window.HTMLMediaElement && window.HTMLMediaElement.prototype;
+      if (mediaProto && mediaProto.play) {
+        var originalPlay = mediaProto.play;
+        window.__protonRestorePlay = function () { mediaProto.play = originalPlay; };
+        mediaProto.play = function () {
+          if (window.__protonUnlocked) return originalPlay.apply(this, arguments);
+          var blocked = Promise.reject(new Error('Acesso restrito'));
+          blocked.catch(function () {});
+          return blocked;
+        };
+      }
+    } catch (e) { /* noop */ }
+
+    // O conteúdo só é ocultado com display:none depois que o player terminou de
+    // inicializar (vídeo/gráficos medem o layout na carga). Antes disso, a tela de
+    // bloqueio opaca já cobre 100% da página.
+    function hideContent() {
+      if (window.__protonUnlocked) return;
+      document.body.classList.add('proton-content-hidden');
+    }
+    function scheduleHide() {
+      setTimeout(hideContent, 1500);
+    }
+    if (document.readyState === 'complete') {
+      scheduleHide();
+    } else {
+      window.addEventListener('load', scheduleHide);
+    }
+    setTimeout(hideContent, 5000);
+  })();
+</script>
+<div id="proton-access-gate" role="dialog" aria-modal="true" aria-labelledby="proton-gate-title"
+     data-page="relatorio-empreendimento-legacy-ins-2026-047-1792959181647.html" data-empreendimento="Legacy" data-hashes="8cbe1152ec6bec6c472bf249475c25074da8aee4efdc611b7d134f273677ece0">
+  <form class="pg-card" id="proton-gate-form" autocomplete="off" novalidate>
+    <div class="pg-seal">PROTON ENGENHARIA</div>
+    <h1 id="proton-gate-title">Acesso Restrito &mdash; Documentação Técnica 360° (Ruído e Vibração)</h1>
+    <p class="pg-patent">Metodologia protegida por pedido de patente &mdash; Patente Requerida INPI BR 10 2026 030441-7 &mdash; PROTON ENGENHARIA.</p>
+    <p>Conteúdo confidencial, destinado exclusivamente ao contratante e às partes por ele autorizadas. É proibida a reprodução, divulgação ou cessão a terceiros sem autorização por escrito da PROTON ENGENHARIA.</p>
+    <p>Para visualizar o ensaio, informe o CNPJ do empreendimento (somente números ou com pontuação).</p>
+    <label for="proton-gate-cnpj">CNPJ do empreendimento</label>
+    <div class="pg-row">
+      <input id="proton-gate-cnpj" name="cnpj" type="text" inputmode="numeric" spellcheck="false"
+             placeholder="00.000.000/0000-00" maxlength="20" aria-describedby="proton-gate-msg">
+      <button type="submit" id="proton-gate-submit">Acessar</button>
+    </div>
+    <p id="proton-gate-msg" class="pg-msg" role="status" aria-live="polite"></p>
+  </form>
+</div>
+<div id="proton-brand-footer" role="contentinfo">
+  <span>Patente Requerida INPI BR 10 2026 030441-7 &mdash; Documento confidencial</span>
+  <span class="pbf-client">&mdash; Legacy &mdash;</span>
+  <span class="pbf-cnpj">CNPJ ●●.●●●.●●●/0001-●●</span>
+</div>
   <div class="container">
     <div class="hdr">
       <h1>📊 Relatório Geral de Ocorrências</h1>
@@ -2218,5 +2344,130 @@
       }
     });
   </script>
+<script id="proton-access-script">
+  (function () {
+    var gate = document.getElementById('proton-access-gate');
+    if (!gate) return;
+
+    var form = document.getElementById('proton-gate-form');
+    var input = document.getElementById('proton-gate-cnpj');
+    var button = document.getElementById('proton-gate-submit');
+    var msgEl = document.getElementById('proton-gate-msg');
+
+    var HASHES = (gate.getAttribute('data-hashes') || '')
+      .split(',')
+      .map(function (h) { return h.trim().toLowerCase(); })
+      .filter(function (h) { return h.length === 64; });
+
+    var PAGE = gate.getAttribute('data-page') || (location.pathname || 'player');
+    var STORAGE_KEY = 'proton.player.access.' + PAGE;
+    var UNAUTHORIZED = 'CNPJ não autorizado para este relatório.';
+
+    var storage = null;
+    try {
+      storage = window.sessionStorage;
+      storage.getItem(STORAGE_KEY);
+    } catch (e) {
+      storage = null;
+    }
+
+    function setMessage(text) {
+      if (msgEl) msgEl.textContent = text || '';
+    }
+
+    function unlock() {
+      window.__protonUnlocked = true;
+      document.body.classList.remove('proton-content-hidden');
+      document.documentElement.classList.remove('proton-locked');
+      try {
+        if (window.__protonRestorePlay) window.__protonRestorePlay();
+      } catch (e) { /* noop */ }
+      if (gate && gate.parentNode) gate.parentNode.removeChild(gate);
+      setTimeout(function () {
+        try { window.dispatchEvent(new Event('resize')); } catch (e) { /* noop */ }
+      }, 80);
+    }
+
+    var alreadyGranted = false;
+    try {
+      alreadyGranted = !!storage && storage.getItem(STORAGE_KEY) === 'granted';
+    } catch (e) {
+      alreadyGranted = false;
+    }
+
+    if (alreadyGranted) {
+      unlock();
+      return;
+    }
+
+    if (!HASHES.length) {
+      setMessage('Acesso ainda não configurado para este relatório. Fale com a PROTON ENGENHARIA.');
+    }
+
+    if (input) {
+      input.addEventListener('input', function () { setMessage(''); });
+    }
+
+    function toHex(buffer) {
+      var bytes = new Uint8Array(buffer);
+      var out = '';
+      for (var i = 0; i < bytes.length; i++) {
+        out += ('0' + bytes[i].toString(16)).slice(-2);
+      }
+      return out;
+    }
+
+    function digest(value) {
+      var subtle = window.crypto && window.crypto.subtle;
+      if (!subtle) return null;
+      try {
+        var data = new TextEncoder().encode(value);
+        return subtle.digest('SHA-256', data);
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function fail(reason) {
+      if (button) button.disabled = false;
+      setMessage(reason || UNAUTHORIZED);
+      if (input) {
+        try { input.select(); } catch (e) { /* noop */ }
+      }
+    }
+
+    if (form) {
+      form.addEventListener('submit', function (event) {
+        event.preventDefault();
+        var digits = (input && input.value ? input.value : '').replace(/\D/g, '');
+        setMessage('');
+
+        if (digits.length !== 14) {
+          fail(UNAUTHORIZED);
+          return;
+        }
+
+        var pending = digest(digits);
+        if (!pending) {
+          fail('Não foi possível validar neste navegador. Use um navegador atualizado com HTTPS.');
+          return;
+        }
+
+        if (button) button.disabled = true;
+        pending.then(function (buffer) {
+          var hex = toHex(buffer);
+          if (HASHES.indexOf(hex) !== -1) {
+            try { if (storage) storage.setItem(STORAGE_KEY, 'granted'); } catch (e) { /* noop */ }
+            unlock();
+          } else {
+            fail(UNAUTHORIZED);
+          }
+        }).catch(function () {
+          fail(UNAUTHORIZED);
+        });
+      });
+    }
+  })();
+</script>
 </body>
 </html>

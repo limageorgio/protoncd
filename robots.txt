@@ -4,7 +4,6 @@ Allow: /
 # Bloquear pastas não-indexáveis e caminhos de desenvolvimento
 Disallow: /old/
 Disallow: /v2-staging/
-Disallow: /player/admin.html
 Disallow: /css/
 Disallow: /js/
 Disallow: /webfonts/
@@ -49,9 +48,8 @@ Allow: /ibitinga/
 # Permitir conhecimento técnico
 Allow: /conhecimento-tecnico/
 
-# Permitir player reports (mas não admin)
-Allow: /player/*.html
-Disallow: /player/admin.html
+# Player: relatórios confidenciais protegidos por CNPJ — não indexar
+Disallow: /player/
 
 # Permitir imagens para Google Images
 Allow: /img/
