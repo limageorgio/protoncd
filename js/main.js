@@ -145,7 +145,19 @@
     // ========== WHATSAPP FORM ==========
     const whatsappBtn = document.getElementById('enviar-whatsapp');
     if (whatsappBtn) {
+        const setStatus = (type, text) => {
+            const form = whatsappBtn.closest('form');
+            const status = form ? form.querySelector('.form-status') : null;
+            if (status) {
+                status.className = 'form-status ' + type;
+                status.textContent = text;
+            } else if (type === 'error') {
+                alert(text);
+            }
+        };
+
         whatsappBtn.addEventListener('click', function () {
+            const form = whatsappBtn.closest('form');
             const getValue = (id) => {
                 const el = document.getElementById(id);
                 return el ? el.value.trim() : '';
@@ -156,11 +168,25 @@
             const phone = getValue('phone');
             const condo = getValue('condominio');
             const sistema = getValue('sistema');
+            const tipoCliente = getValue('tipo-cliente');
+            const cidade = getValue('cidade');
+            const qtdElevadores = getValue('qtd-elevadores');
             const message = getValue('message');
+            const consent = document.getElementById('consentimento');
+            const honeypot = getValue('website');
 
-            // Basic validation
+            // Honeypot: preenchido por robô — encerra sem enviar
+            if (honeypot) {
+                return;
+            }
+
             if (!name || !email || !phone) {
-                alert('Por favor, preencha nome, e-mail e telefone.');
+                setStatus('error', 'Por favor, preencha nome, e-mail e telefone.');
+                return;
+            }
+
+            if (consent && !consent.checked) {
+                setStatus('error', 'Para enviar, autorize o contato e o tratamento dos dados.');
                 return;
             }
 
@@ -171,11 +197,16 @@
             msg += 'Nome: ' + name + '\n';
             msg += 'Email: ' + email + '\n';
             msg += 'Telefone: ' + phone + '\n';
+            if (tipoCliente) msg += 'Tipo de cliente: ' + tipoCliente + '\n';
+            if (cidade) msg += 'Cidade: ' + cidade + '\n';
+            if (qtdElevadores) msg += 'Elevadores: ' + qtdElevadores + '\n';
             if (condo) msg += 'Edifício: ' + condo + '\n';
             if (sistema) msg += 'Sistema: ' + sistema + '\n';
             if (message) msg += '\nMensagem:\n' + message;
 
             window.open('https://api.whatsapp.com/send?phone=+5562992852704&text=' + encodeURIComponent(msg));
+            setStatus('ok', 'Abrimos o WhatsApp com sua mensagem. Se a janela não abrir, use o botão de WhatsApp ao lado.');
+            if (form) form.reset();
         });
     }
 
@@ -260,7 +291,7 @@
 
     // — 3. EMAIL CLICKS (links mailto:, separados por profissional) —
     const EMAIL_TO_PROFESSIONAL = {
-        'lima.georgio.eng@gmail.com': 'Eng. Georgio Lima',
+        'lima.georgio@gmail.com': 'Eng. Georgio Lima',
         'ma.saccardoengenheira@gmail.com': 'Eng. Marina Saccardo',
         'luciene.silva.eng@gmail.com': 'Eng. Luciene Marques',
         'raimensosilva@gmail.com': 'Eng. Jose Raimenson'
