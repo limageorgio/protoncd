@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+<meta name="googlebot" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Cache-Control" content="no-store">
+<title>SST Training</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231d4ed8'/%3E%3Ctext x='16' y='22' font-size='16' font-family='Arial' font-weight='700' fill='white' text-anchor='middle'%3ESST%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<noscript>Este conteúdo requer JavaScript. / This content requires JavaScript.</noscript>
+
+<!-- Tela de acesso -->
+<section id="gate" class="gate" hidden>
+  <form id="gate-form" class="gate-card" autocomplete="off">
+    <div class="brand">PROTON · <span>SST Training</span></div>
+    <h1 id="g-title"></h1>
+    <p id="g-sub" class="muted"></p>
+    <label for="g-code" id="g-label"></label>
+    <input id="g-code" name="code" type="text" spellcheck="false" autocapitalize="characters" placeholder="SST-XXXX-XXXX-XXXX-XXXX" required>
+    <button id="g-btn" type="submit"></button>
+    <p id="g-err" class="err" role="alert"></p>
+    <div class="gate-langs" id="g-langs"></div>
+  </form>
+</section>
+
+<!-- Aplicação -->
+<section id="app" class="app" hidden>
+  <header class="top">
+    <button id="menu-btn" class="icon-btn" aria-label="Menu">☰</button>
+    <div class="brand">PROTON · <span>SST Training</span></div>
+    <div class="controls">
+      <label class="sel"><span id="l-lang1"></span><select id="lang1"></select></label>
+      <label class="sel"><span id="l-lang2"></span><select id="lang2"></select></label>
+      <div class="search">
+        <input id="q" type="search" autocomplete="off">
+      </div>
+      <span id="who" class="who"></span>
+      <button id="logout" class="link-btn"></button>
+    </div>
+  </header>
+  <div class="body">
+    <nav id="side" class="side"></nav>
+    <main id="main" class="main" tabindex="-1"></main>
+  </div>
+  <div id="results" class="results" hidden></div>
+  <div id="wm" class="wm" aria-hidden="true"></div>
+</section>
+
+<script src="app.js"></script>
+</body>
+</html>

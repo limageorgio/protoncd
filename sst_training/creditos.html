@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Créditos das imagens · Image credits</title>
+<style>
+body{font-family:"Segoe UI",system-ui,Arial,sans-serif;max-width:900px;margin:40px auto;padding:0 20px;color:#14203a;line-height:1.5}
+h1{color:#1d4ed8;font-size:1.4rem}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+th,td{border:1px solid #e3e7f0;padding:6px 8px;text-align:left;vertical-align:top}
+th{background:#f6f7fb}
+.muted{color:#5b6478}
+</style>
+</head>
+<body>
+<h1>Créditos das imagens · Image credits · Crédits des images · 图片来源</h1>
+<p class="muted">Imagens usadas nos materiais de treinamento, com autor, fonte e licença. Desenhos sem crédito são de autoria própria da Proton Engenharia.</p>
+<table>
+  <thead><tr><th>Arquivo</th><th>Autor</th><th>Fonte</th><th>Licença</th><th>Alterações</th></tr></thead>
+  <tbody id="rows"><tr><td colspan="5" class="muted">Nenhuma imagem de terceiros publicada ainda.</td></tr></tbody>
+</table>
+<script src="img/creditos.js"></script>
+<script>
+(function(list){
+  if(!list.length) return;
+  var tb=document.getElementById("rows"); tb.innerHTML="";
+  list.forEach(function(it){
+    var tr=document.createElement("tr");
+    [it.arquivo,it.autor,null,it.licenca,it.alteracoes||"—"].forEach(function(v,i){
+      var td=document.createElement("td");
+      if(i===2){var a=document.createElement("a");a.href=it.fonte;a.textContent=it.fonte_nome||it.fonte;a.rel="noopener nofollow";a.target="_blank";td.appendChild(a);}
+      else td.textContent=v||"";
+      tr.appendChild(td);
+    });
+    tb.appendChild(tr);
+  });
+})(window.__SST_CREDITS||[]);
+</script>
+</body>
+</html>
