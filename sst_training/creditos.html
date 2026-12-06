@@ -1,22 +1,43 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f4f7fb">
 <title>Créditos das imagens · Image credits</title>
+<script>
+  (function () {
+    try {
+      if (localStorage.getItem("sst_theme") === "dark") document.documentElement.setAttribute("data-theme", "dark");
+    } catch (e) {}
+  })();
+</script>
 <style>
-body{font-family:"Segoe UI",system-ui,Arial,sans-serif;max-width:900px;margin:40px auto;padding:0 20px;color:#14203a;line-height:1.5}
-h1{color:#1d4ed8;font-size:1.4rem}
-table{border-collapse:collapse;width:100%;font-size:.9rem}
-th,td{border:1px solid #e3e7f0;padding:6px 8px;text-align:left;vertical-align:top}
-th{background:#f6f7fb}
-.muted{color:#5b6478}
+@font-face{font-family:"Inter";font-style:normal;font-weight:300 800;font-display:swap;src:url("fonts/inter-latin.woff2") format("woff2")}
+:root{color-scheme:light;--bg:#f4f7fb;--card:#fff;--card-soft:#f8fafc;--ink:#0f172a;--muted:#5b6478;--line:#e0e8f3;--brand:#1d4ed8;--brand-soft:#e8efff}
+html[data-theme="dark"]{color-scheme:dark;--bg:#0a0a0f;--card:#141a2b;--card-soft:#101522;--ink:#f0f0f0;--muted:#a0aec0;--line:rgba(255,255,255,.1);--brand:#60a5fa;--brand-soft:rgba(96,165,250,.14)}
+*{box-sizing:border-box}
+body{font-family:"Inter","Segoe UI",system-ui,Arial,sans-serif;max-width:900px;margin:0 auto;padding:40px 20px;color:var(--ink);background:var(--bg);line-height:1.55;transition:background-color .25s,color .25s}
+.bar{display:flex;align-items:center;gap:10px;margin-bottom:22px}
+.brand{font-weight:800;letter-spacing:.04em;color:var(--brand)}
+.brand::before{content:"P";display:inline-grid;place-items:center;width:29px;height:29px;border-radius:9px;margin-right:9px;background:linear-gradient(145deg,#4a90f4,#1d4ed8);color:#fff;font-size:.92rem;vertical-align:middle}
+.bar button{margin-left:auto;width:36px;height:36px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--brand);font-size:1.05rem;cursor:pointer}
+.bar button:hover{background:var(--brand-soft)}
+h1{color:var(--brand);font-size:1.4rem;line-height:1.25}
+table{border-collapse:collapse;width:100%;font-size:.9rem;background:var(--card);border-radius:12px;overflow:hidden;box-shadow:0 8px 24px rgba(15,23,42,.08)}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--card-soft)}
+td a{color:var(--brand)}
+.muted{color:var(--muted)}
+@media (max-width:600px){body{padding:24px 14px}table{font-size:.82rem}}
 </style>
 </head>
 <body>
+<div class="bar"><div class="brand">PROTON · SST Training</div><button id="theme" type="button" aria-label="Ativar tema escuro" title="Ativar tema escuro">☾</button></div>
 <h1>Créditos das imagens · Image credits · Crédits des images · 图片来源</h1>
-<p class="muted">Imagens usadas nos materiais de treinamento, com autor, fonte e licença. Desenhos sem crédito são de autoria própria da Proton Engenharia.</p>
+<p class="muted">Imagens usadas nos materiais de treinamento, com autor, fonte e licença. As ilustrações técnicas do SST Training são originais da Proton Engenharia; desenhos sem crédito também são de autoria própria.</p>
 <table>
   <thead><tr><th>Arquivo</th><th>Autor</th><th>Fonte</th><th>Licença</th><th>Alterações</th></tr></thead>
   <tbody id="rows"><tr><td colspan="5" class="muted">Nenhuma imagem de terceiros publicada ainda.</td></tr></tbody>
@@ -37,6 +58,21 @@ th{background:#f6f7fb}
     tb.appendChild(tr);
   });
 })(window.__SST_CREDITS||[]);
+</script>
+<script>
+(function(){
+  var d=document.documentElement,b=document.getElementById("theme");
+  function get(){try{return localStorage.getItem("sst_theme")==="dark"?"dark":"light"}catch(e){return d.getAttribute("data-theme")==="dark"?"dark":"light"}}
+  function apply(t,save){
+    var dark=t==="dark";d.setAttribute("data-theme",dark?"dark":"light");
+    if(save){try{localStorage.setItem("sst_theme",dark?"dark":"light")}catch(e){}}
+    var label=dark?"Ativar tema claro":"Ativar tema escuro";
+    b.textContent=dark?"☀":"☾";b.setAttribute("aria-label",label);b.setAttribute("title",label);
+    var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content",dark?"#0a0a0f":"#f4f7fb");
+  }
+  b.onclick=function(){apply(get()==="dark"?"light":"dark",true)};
+  apply(get(),false);
+})();
 </script>
 </body>
 </html>

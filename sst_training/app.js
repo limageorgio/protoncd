@@ -2,7 +2,7 @@
 (function () {
   "use strict";
 
-  var BUILD = "20261206143133";
+  var BUILD = "20261206154134";
   var LANGS = ["pt", "en", "fr", "zh"];
   var LANG_NAME = { pt: "Português", en: "English", fr: "Français", zh: "中文" };
   var VOICE = { pt: "pt-BR", en: "en-US", fr: "fr-FR", zh: "zh-CN" };
@@ -10,19 +10,19 @@
     pt: { gTitle: "Área de treinamentos", gSub: "Acesso restrito a alunos e empresas cadastrados.", gLabel: "Código de registro", gBtn: "Entrar", gErr: "Registro não encontrado ou inválido.", gExp: "Registro expirado em ", gWait: "Verificando…", gNet: "Falha ao carregar os arquivos do treinamento.",
       lang1: "Idioma", lang2: "Comparar com", none: "— nenhum —", search: "Pesquisar…", logout: "Sair", courses: "Cursos", missing: "Conteúdo ainda não disponível neste idioma.", draft: "RASCUNHO — tradução ainda não revisada. Não usar em treinamento.", noRes: "Nenhum resultado.", welcomeT: "Bem-vindo", welcomeP: "Escolha um curso. Você pode estudar em um idioma ou em dois idiomas lado a lado, pesquisar em todo o conteúdo e praticar com exercícios de fixação.", credits: "Créditos das imagens", valid: "válido até ",
       home: "Início", open: "Abrir curso", top: "Topo", read: "lido", exercises: "exercícios", best: "melhor resultado", glossary: "Glossário técnico", glossaryP: "Termos de segurança e de elevadores em 4 idiomas. Toque em 🔊 para ouvir a pronúncia.", gsearch: "Filtrar termos…", all: "Todos", listen: "Ouvir",
-      exTitle: "Exercícios de fixação", exHint: "Escolha uma alternativa. Estes exercícios são para estudo e não valem como avaliação oficial.", right: "Correto!", wrong: "Ainda não.", note: "Nota explicativa", correctIs: "Resposta correta", score: "Resultado", of: "de", retry: "Refazer exercícios", load: "Carga horária", mode: "Modalidade", trackA: "Trilha comum — todos os estrangeiros em campo", trackB: "Trilha técnica — elevadores", trackC: "Apoio e liderança", noVoice: "Áudio indisponível neste navegador." },
+      exTitle: "Exercícios de fixação", exHint: "Escolha uma alternativa. Estes exercícios são para estudo e não valem como avaliação oficial.", right: "Correto!", wrong: "Ainda não.", note: "Nota explicativa", correctIs: "Resposta correta", score: "Resultado", of: "de", retry: "Refazer exercícios", load: "Carga horária", mode: "Modalidade", trackA: "Trilha comum — todos os estrangeiros em campo", trackB: "Trilha técnica — elevadores", trackC: "Apoio e liderança", noVoice: "Áudio indisponível neste navegador.", themeDark: "Ativar tema escuro", themeLight: "Ativar tema claro" },
     en: { gTitle: "Training area", gSub: "Restricted to registered trainees and companies.", gLabel: "Registration code", gBtn: "Sign in", gErr: "Registration not found or invalid.", gExp: "Registration expired on ", gWait: "Checking…", gNet: "Could not load the training files.",
       lang1: "Language", lang2: "Compare with", none: "— none —", search: "Search…", logout: "Sign out", courses: "Courses", missing: "Content not yet available in this language.", draft: "DRAFT — translation not yet reviewed. Do not use for training.", noRes: "No results.", welcomeT: "Welcome", welcomeP: "Choose a course. You can study in one language or in two languages side by side, search all content and practise with review exercises.", credits: "Image credits", valid: "valid until ",
       home: "Home", open: "Open course", top: "Top", read: "read", exercises: "exercises", best: "best result", glossary: "Technical glossary", glossaryP: "Safety and elevator terms in 4 languages. Tap 🔊 to hear the pronunciation.", gsearch: "Filter terms…", all: "All", listen: "Listen",
-      exTitle: "Review exercises", exHint: "Choose one answer. These exercises are for study and are not the official assessment.", right: "Correct!", wrong: "Not yet.", note: "Explanatory note", correctIs: "Correct answer", score: "Result", of: "of", retry: "Try again", load: "Duration", mode: "Format", trackA: "Common track — all foreign workers on site", trackB: "Technical track — elevators", trackC: "Support and leadership", noVoice: "Audio not available in this browser." },
+      exTitle: "Review exercises", exHint: "Choose one answer. These exercises are for study and are not the official assessment.", right: "Correct!", wrong: "Not yet.", note: "Explanatory note", correctIs: "Correct answer", score: "Result", of: "of", retry: "Try again", load: "Duration", mode: "Format", trackA: "Common track — all foreign workers on site", trackB: "Technical track — elevators", trackC: "Support and leadership", noVoice: "Audio not available in this browser.", themeDark: "Switch to dark theme", themeLight: "Switch to light theme" },
     fr: { gTitle: "Espace formation", gSub: "Accès réservé aux stagiaires et entreprises enregistrés.", gLabel: "Code d'enregistrement", gBtn: "Entrer", gErr: "Enregistrement introuvable ou invalide.", gExp: "Enregistrement expiré le ", gWait: "Vérification…", gNet: "Impossible de charger les fichiers de la formation.",
       lang1: "Langue", lang2: "Comparer avec", none: "— aucune —", search: "Rechercher…", logout: "Quitter", courses: "Formations", missing: "Contenu pas encore disponible dans cette langue.", draft: "BROUILLON — traduction non encore révisée. Ne pas utiliser en formation.", noRes: "Aucun résultat.", welcomeT: "Bienvenue", welcomeP: "Choisissez une formation. Vous pouvez étudier dans une langue ou dans deux langues côte à côte, rechercher dans tout le contenu et vous entraîner avec des exercices de révision.", credits: "Crédits des images", valid: "valable jusqu'au ",
       home: "Accueil", open: "Ouvrir la formation", top: "Haut", read: "lu", exercises: "exercices", best: "meilleur résultat", glossary: "Glossaire technique", glossaryP: "Termes de sécurité et d'ascenseurs en 4 langues. Touchez 🔊 pour écouter la prononciation.", gsearch: "Filtrer les termes…", all: "Tous", listen: "Écouter",
-      exTitle: "Exercices de révision", exHint: "Choisissez une réponse. Ces exercices servent à l'étude et ne constituent pas l'évaluation officielle.", right: "Correct !", wrong: "Pas encore.", note: "Note explicative", correctIs: "Bonne réponse", score: "Résultat", of: "sur", retry: "Recommencer", load: "Durée", mode: "Modalité", trackA: "Parcours commun — tous les travailleurs étrangers sur site", trackB: "Parcours technique — ascenseurs", trackC: "Soutien et encadrement", noVoice: "Audio indisponible dans ce navigateur." },
+      exTitle: "Exercices de révision", exHint: "Choisissez une réponse. Ces exercices servent à l'étude et ne constituent pas l'évaluation officielle.", right: "Correct !", wrong: "Pas encore.", note: "Note explicative", correctIs: "Bonne réponse", score: "Résultat", of: "sur", retry: "Recommencer", load: "Durée", mode: "Modalité", trackA: "Parcours commun — tous les travailleurs étrangers sur site", trackB: "Parcours technique — ascenseurs", trackC: "Soutien et encadrement", noVoice: "Audio indisponible dans ce navigateur.", themeDark: "Activer le thème sombre", themeLight: "Activer le thème clair" },
     zh: { gTitle: "培训专区", gSub: "仅限已登记的学员和企业访问。", gLabel: "登记码", gBtn: "进入", gErr: "未找到登记码或登记码无效。", gExp: "登记已于以下日期过期：", gWait: "正在验证…", gNet: "无法加载培训文件。",
       lang1: "语言", lang2: "对照语言", none: "— 无 —", search: "搜索…", logout: "退出", courses: "课程", missing: "该语言版本暂未提供。", draft: "草稿 — 译文尚未审校，不得用于培训。", noRes: "无结果。", welcomeT: "欢迎", welcomeP: "请选择课程。可以单语学习，也可以两种语言并排对照，可全文搜索，并通过巩固练习进行自测。", credits: "图片来源", valid: "有效期至 ",
       home: "首页", open: "打开课程", top: "顶部", read: "已读", exercises: "练习", best: "最佳成绩", glossary: "技术术语表", glossaryP: "四种语言的安全与电梯术语。点击 🔊 收听发音。", gsearch: "筛选术语…", all: "全部", listen: "收听",
-      exTitle: "巩固练习", exHint: "请选择一个答案。本练习仅供学习，不作为正式考核。", right: "正确！", wrong: "还不对。", note: "解释说明", correctIs: "正确答案", score: "成绩", of: "/", retry: "重新练习", load: "学时", mode: "形式", trackA: "通用课程 — 所有在现场工作的外籍人员", trackB: "技术课程 — 电梯", trackC: "支持与管理", noVoice: "此浏览器不支持语音播放。" }
+      exTitle: "巩固练习", exHint: "请选择一个答案。本练习仅供学习，不作为正式考核。", right: "正确！", wrong: "还不对。", note: "解释说明", correctIs: "正确答案", score: "成绩", of: "/", retry: "重新练习", load: "学时", mode: "形式", trackA: "通用课程 — 所有在现场工作的外籍人员", trackB: "技术课程 — 电梯", trackC: "支持与管理", noVoice: "此浏览器不支持语音播放。", themeDark: "切换到深色主题", themeLight: "切换到浅色主题" }
   };
 
   var $ = function (id) { return document.getElementById(id); };
@@ -40,6 +40,30 @@
   function safeSet(k, v) { try { v == null ? sessionStorage.removeItem(k) : sessionStorage.setItem(k, v); } catch (e) {} }
   function lsGet(k, d) { try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }
   function lsSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+
+  // ---------- tema claro/escuro ----------
+  function themeGet() {
+    try { return localStorage.getItem("sst_theme") === "dark" ? "dark" : "light"; }
+    catch (e) { return document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light"; }
+  }
+  function themeApply(mode, persist) {
+    var dark = mode === "dark";
+    document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
+    if (persist) { try { localStorage.setItem("sst_theme", dark ? "dark" : "light"); } catch (e) {} }
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute("content", dark ? "#0a0a0f" : "#f4f7fb");
+    var label = t(dark ? "themeLight" : "themeDark");
+    ["theme", "theme-gate"].forEach(function (id) {
+      var b = $(id); if (!b) return;
+      b.setAttribute("aria-pressed", dark ? "true" : "false");
+      b.setAttribute("aria-label", label);
+      b.setAttribute("title", label);
+      var ic = b.querySelector(".theme-ic");
+      if (ic) ic.textContent = dark ? "☀" : "☾";
+    });
+  }
+  function themeToggle() { themeApply(themeGet() === "dark" ? "light" : "dark", true); }
+
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
   function title(co, lg) { return co.titulo[lg || S.ui] || co.titulo.pt || co.id; }
 
@@ -102,6 +126,7 @@
   // ---------- tela de acesso ----------
   function paintGate() {
     document.documentElement.lang = S.ui === "zh" ? "zh-CN" : S.ui;
+    themeApply(themeGet(), false);
     $("g-title").textContent = t("gTitle"); $("g-sub").textContent = t("gSub");
     $("g-label").textContent = t("gLabel"); $("g-btn").textContent = t("gBtn");
     var box = $("g-langs"); box.innerHTML = "";
@@ -138,6 +163,7 @@
   }
   function paintChrome() {
     document.documentElement.lang = S.ui === "zh" ? "zh-CN" : S.ui;
+    themeApply(themeGet(), false);
     $("l-lang1").textContent = t("lang1"); $("l-lang2").textContent = t("lang2");
     $("q").placeholder = t("search"); $("logout").textContent = t("logout");
     $("who").textContent = (S.info.nome || "") + " · " + S.info.ref + " · " + t("valid") + S.info.validade;
@@ -497,6 +523,8 @@
   var qt; $("q").addEventListener("input", function () { var v = this.value; clearTimeout(qt); qt = setTimeout(function () { search(v); }, 220); });
   $("q").addEventListener("focus", function () { if (this.value) search(this.value); });
   document.addEventListener("click", function (e) { if (!$("results").contains(e.target) && e.target.id !== "q") $("results").hidden = true; });
+  $("theme").onclick = themeToggle;
+  $("theme-gate").onclick = themeToggle;
   $("logout").onclick = function () { safeSet("sst_c", null); safeSet("sst_logged", null); location.reload(); };
   $("menu-btn").onclick = function () { $("side").classList.toggle("open"); };
   var tb = el("button", "totop", "↑"); tb.id = "totop"; tb.hidden = true;
