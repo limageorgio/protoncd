@@ -321,3 +321,32 @@ python _tmp_full_indexing_audit.py
   - desc_len_outside_70_180: 29 -> 0 (-29)
 
 **Meta Atingida!** O site esta 100% com titulos e descricoes adequados aos padroes de SEO (20-70 caracteres para titulos e 70-180 para descricoes).
+
+---
+
+## Convencao de URL (2026-12-11)
+
+Regra unica, aplicada em canonical, sitemap, OG e links internos:
+
+| Secao | Formato final | Exemplo |
+|---|---|---|
+| Raiz e `/en/` | sem `.html` | `/analise-vibracao-elevadores` |
+| `/artigos/` e pastas regionais | com `.html` | `/brasilia/analise-vibracao-elevadores-brasilia.html` |
+
+- `generate_sitemaps.py` e a unica fonte dos sitemaps. Ele aplica essa regra em `to_loc()`.
+- `fix_sitemap_urls.py` foi removido: forcava `.html` em `/artigos/` e contrariava o canonical.
+- Paginas `noindex`, redirecionamentos e `404.html` ficam fora do sitemap via `EXCLUDED_FILES`/`EXCLUDED_DIRS`.
+
+## hreflang (2026-12-11)
+
+- Cada par PT/EN e reciproco: `pt-BR`, `en` e um unico `x-default`.
+- `x-default` aponta para a versao PT (mercado principal).
+- Paginas sem versao traduzida declaram apenas `hreflang="en"` ou apenas `pt-BR` auto-referente.
+- Validacao: 288 paginas com canonical, 0 tags duplicadas, 0 problemas de reciprocidade.
+
+## Limpeza aplicada (2026-12-11)
+
+- Removidos 224 diretorios-stub `artigos/*.html/` que respondiam 200 vazio e cujo destino retornava 404.
+- URLs quebradas corrigidas: 54 links para `inspecao-predial.html` (inexistente) passaram a apontar para `/landing-servicos`, e 2 links da home para artigos ganharam o segmento `/elevadores/`.
+- `ibitinga/avcb-clcb-ibitinga.html` virou redirecionamento com `noindex` e canonical no destino, fora do sitemap.
+- Links internos para paginas de raiz e `/en/` normalizados para a forma canonica (1.657 hrefs).

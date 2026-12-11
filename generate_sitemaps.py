@@ -17,8 +17,8 @@ REGIONAL_PREFIXES = {
     "rio-verde",
 }
 
-EXCLUDED_DIRS = {"old", "v2-staging", ".git", ".vscode"}
-EXCLUDED_FILES = {"player/admin.html"}
+EXCLUDED_DIRS = {"old", "v2-staging", ".git", ".vscode", "sst_training"}
+EXCLUDED_FILES = {"player/admin.html", "404.html", "ibitinga/avcb-clcb-ibitinga.html"}
 
 # Keep segmentation explicit to avoid accidental omissions.
 SITEMAPS = {
@@ -45,6 +45,10 @@ def to_loc(rel_path: str) -> str:
         return BASE_URL
     if rel_path.endswith("/index.html"):
         return BASE_URL + rel_path[:-10]
+    # Páginas de serviço na raiz e em /en/ têm canonical sem a extensão .html.
+    # Artigos e páginas regionais mantêm o .html, igual ao canonical deles.
+    if "/" not in rel_path or rel_path.startswith("en/"):
+        return BASE_URL + rel_path[:-5]
     return BASE_URL + rel_path
 
 
